@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartClass | Monitor & Focus</title>
+    <meta name="description" content="A modern classroom monitoring system to help students stay focused and reduce mobile distractions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Landing View -->
+        <section id="landing-view" class="view active">
+            <header class="hero">
+                <div class="logo">
+                    <i data-lucide="shield-check" class="logo-icon"></i>
+                    <span>SmartClass</span>
+                </div>
+                <h1>Eliminate Mobile Distractions</h1>
+                <p>Choose your role to get started with the classroom monitoring system.</p>
+            </header>
+
+            <div class="options-grid">
+                <button class="option-card" id="btn-teacher">
+                    <div class="card-icon">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+                    <h2>Teacher Portal</h2>
+                    <p>Create a classroom and monitor student activity in real-time.</p>
+                    <span class="action-text">Create Class <i data-lucide="arrow-right"></i></span>
+                </button>
+
+                <button class="option-card" id="btn-student">
+                    <div class="card-icon">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <h2>Student Hub</h2>
+                    <p>Join an active classroom and stay focused on your learning.</p>
+                    <span class="action-text">Join Class <i data-lucide="arrow-right"></i></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Teacher Create View -->
+        <section id="teacher-view" class="view">
+            <nav class="nav-back">
+                <button class="btn-icon back-to-landing">
+                    <i data-lucide="chevron-left"></i>
+                    Back
+                </button>
+            </nav>
+            <div class="content-card">
+                <div class="status-badge">TEACHER DASHBOARD</div>
+                <h1>Start a New Session</h1>
+                <p>Generating a unique room code for your students...</p>
+                
+                <div class="pin-display">
+                    <span class="pin-label">ROOM PIN (EDITABLE)</span>
+                    <input type="text" class="pin-code-input" id="teacher-pin-input" value="000000" maxlength="6">
+                    <p class="pin-hint">Share this code with your students</p>
+                    <button class="btn-secondary" id="btn-refresh-pin">
+                        <i data-lucide="refresh-cw"></i> Randomize
+                    </button>
+                </div>
+
+                <div class="student-list-container">
+                    <div class="list-header">
+                        <h3>Connected Students</h3>
+                        <span id="student-count" class="count-pill">0</span>
+                    </div>
+                    <ul id="student-list" class="student-list">
+                        <li class="empty-state">Waiting for students to join...</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Join View -->
+        <section id="student-view" class="view">
+            <nav class="nav-back">
+                <button class="btn-icon back-to-landing">
+                    <i data-lucide="chevron-left"></i>
+                    Back
+                </button>
+            </nav>
+            <div class="content-card">
+                <div class="status-badge">STUDENT HUB</div>
+                <h1>Join Classroom</h1>
+                <p>Enter your details and the room code provided by your teacher.</p>
+                
+                <form id="join-form" class="join-form">
+                    <div class="input-group">
+                        <label for="student-name">Full Name</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="user"></i>
+                            <input type="text" id="student-name" placeholder="Enter your name" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="student-id">Student ID</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="fingerprint"></i>
+                            <input type="text" id="student-id" placeholder="Enter your ID" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="room-pin">Room PIN</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="key-round"></i>
+                            <input type="text" id="room-pin" placeholder="6-digit code" maxlength="6" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        Join Class <i data-lucide="log-in"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Student Active View -->
+        <section id="active-view" class="view">
+            <div class="content-card centered">
+                <div class="pulse-ring"></div>
+                <div class="success-icon">
+                    <i data-lucide="check-circle-2"></i>
+                </div>
+                <h1>Successfully Joined!</h1>
+                <p id="active-status-text">Connected to Mr. Smith's Classroom</p>
+                <div class="monitoring-badge">
+                    <span class="dot"></span> MONITORING ACTIVE
+                </div>
+                <p class="warning-text">Please keep this window open. Minimizing may alert the teacher.</p>
+                <button class="btn-outline back-to-landing">Leave Class</button>
+            </div>
+        </section>
+        <!-- Alert Container -->
+        <div id="alert-container" class="alert-container"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 SmartClass Monitor. Stay Focused, Learn Better.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
